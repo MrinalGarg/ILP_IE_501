@@ -2,9 +2,32 @@
 
 This is a project for finding a closed circuit (not necessarily Hamiltonian) in a graph with weighted edges which has the maximum sum of weights of its edges. The code uses the **mip** Python library and **CBC** solver for Mixed Integer Programming.
 
+## Installation
+
+### Requirements
+- Python 3.7+
+- The `mip` library (Mixed Integer Programming)
+
+### Install dependencies
+```bash
+pip install mip
+```
+
+This will install the Python-MIP library along with the CBC solver.
+
+### Verify installation
+```bash
+python verify_env.py
+```
+
+Or check only the mip version:
+```bash
+python -c "import mip; print('mip version:', mip.__version__)"
+```
+
 ## Quick Start
 
-### Greeting mode
+### Greeting mode (requires no dependencies)
 ```bash
 python IE501.py --hi
 ```
@@ -22,11 +45,6 @@ python IE501.py --dataset iitb
 ### Show all variable values
 ```bash
 python IE501.py --dataset demo --print-matrix
-```
-
-### Verify your environment
-```bash
-python -c "import mip; print(mip.__version__)"
 ```
 
 ## Command Line Options

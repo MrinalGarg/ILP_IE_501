@@ -85,7 +85,13 @@ def solve_longest_cycle(d: Sequence[Sequence[float]], verbose: bool = False):
         - 'status': Solver status
         - 'edges': List of (i, j) tuples for edges in the cycle
     """
-    m, x, win, wout = build_model(d)
+    try:
+        m, x, win, wout = build_model(d)
+    except ImportError as e:
+        if 'mip' in str(e):
+            print("Error: The 'mip' library is required but not installed.")
+            print("Install it with: pip install mip")
+        raise
     
     solver_status = m.optimize()
     objective_value = m.objective_value
@@ -174,7 +180,11 @@ Examples:
     print()
     
     # Solve
-    result = solve_longest_cycle(d, verbose=args.print_matrix)
+    try:
+        result = solve_longest_cycle(d, verbose=args.print_matrix)
+    except Exception as e:
+        print(f"Error occurred: {e}")
+        return 1
     
     if result['status'] is None or result['objective_value'] is None:
         print("No solution found")
